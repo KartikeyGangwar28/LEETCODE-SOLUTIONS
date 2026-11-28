@@ -1,4 +1,5 @@
-# Write your MySQL query statement below
+-- Write your PostgreSQL query statement below
+-- ALTER TABLE Salary
 UPDATE Salary
 SET sex = CASE
     WHEN sex = 'm' THEN 'f'
