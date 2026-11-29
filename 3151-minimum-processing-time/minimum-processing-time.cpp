@@ -3,7 +3,6 @@ public:
     int minProcessingTime(vector<int>& pro, vector<int>& tasks) {
         sort(pro.begin(),pro.end());
         sort(tasks.begin(),tasks.end());
-        
         int n=pro.size();
         int m=4*n;int j=m-1;
         int ans=0;
