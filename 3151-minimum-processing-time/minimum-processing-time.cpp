@@ -13,7 +13,7 @@ public:
               sum=max(sum,pro[i]+tasks[j]);
               j--;
           }
-          cout<<sum<<" ";
+          //cout<<sum<<" ";
           ans=max(ans,sum);
         }
         return ans;
