@@ -15,11 +15,12 @@ typedef TreeNode* Node;
 int ans=INT_MAX;
 void calc(Node root,int x){
     if(root==nullptr){
-     //   ans=min(ans,x);
+     //   ans=min(ans,x);this will caculate answer as 1 for skewed binary tree;a leaf node is a node that has both right and left ptr pointing to nullptr;
         return;
     }
     if(root->left==root->right&&root->right==nullptr){
         ans=min(ans,x+1);
+        return;
     }
     calc(root->left,x+1);
     calc(root->right,x+1);
