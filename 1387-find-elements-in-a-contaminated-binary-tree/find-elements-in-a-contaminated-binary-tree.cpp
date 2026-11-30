@@ -13,18 +13,19 @@ class FindElements {
 public:
 typedef TreeNode* Node;
 Node head=nullptr;
-unordered_map<int,int>mp;
+// unordered_map<int,int>mp;
+unordered_set<int>st;
 void recover(Node root){
     if(root==nullptr)return;
     if(root->right!=nullptr){
         root->right->val=(root->val*2)+2;
-          mp[(root->val*2)+2]++;
-          mp[root->val]++;
+          st.insert((root->val*2)+2);
+          st.insert(root->val);
     }
     if(root->left!=nullptr){
           root->left->val=(root->val*2)+1;
-          mp[(root->val*2)+1]++;
-          mp[root->val]++;
+          st.insert((root->val*2)+1);
+          st.insert(root->val);
     }
     recover(root->left);
     recover(root->right);
@@ -33,11 +34,11 @@ void recover(Node root){
         //mp.resize(1000001);
         head=root;
         root->val=0;
-        mp[0]++;
+        st.insert(0);
         recover(root);
     }
     bool find(int target) {
-        return mp[target]!=0;
+        return st.find(target)!=st.end();
     }
 };
 
