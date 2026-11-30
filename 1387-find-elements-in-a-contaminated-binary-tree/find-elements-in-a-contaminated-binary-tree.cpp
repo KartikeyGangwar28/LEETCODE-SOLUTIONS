@@ -13,7 +13,7 @@ class FindElements {
 public:
 typedef TreeNode* Node;
 Node head=nullptr;
-map<int,int>mp;
+unordered_map<int,int>mp;
 void recover(Node root){
     if(root==nullptr)return;
     if(root->right!=nullptr){
@@ -30,12 +30,14 @@ void recover(Node root){
     recover(root->right);
 }
     FindElements(TreeNode* root) {
+        //mp.resize(1000001);
         head=root;
         root->val=0;
+        mp[0]++;
         recover(root);
     }
     bool find(int target) {
-        return mp.count(target)!=0;
+        return mp[target]!=0;
     }
 };
 
