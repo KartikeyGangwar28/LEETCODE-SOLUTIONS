@@ -1,8 +1,9 @@
 class Cashier {
 public:
 int x=0,perm=0,dis=0;
-unordered_map<int,int>mp;
+vector<int>mp;
     Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
+        mp.resize(1001);
         x=perm=n;
         dis=discount;
         int z=products.size();
