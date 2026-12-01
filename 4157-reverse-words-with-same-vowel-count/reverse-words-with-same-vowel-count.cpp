@@ -26,8 +26,10 @@ public:
                 i++;
             }
             if(c==count){
-                reverse(temp.begin(),temp.end());
-                ans+=temp;
+                int x=temp.size();
+                for(int j=x-1;j>=0;j--){
+                    ans+=temp[j];
+                }
             }
             else ans+=temp;
 
