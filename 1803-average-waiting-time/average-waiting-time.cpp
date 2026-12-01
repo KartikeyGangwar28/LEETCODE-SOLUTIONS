@@ -12,13 +12,13 @@ public:
             if(free<=c[i][0]){
                 waiting+=c[i][1];
                 free=c[i][0]+c[i][1];
-                cout<<free<<" "<<waiting<<"\n";
+              //  cout<<free<<" "<<waiting<<"\n";
             }
             else{
                 double start=free-c[i][0];
                 waiting+=start+c[i][1];
                 free+=c[i][1];
-                cout<<start<<" "<<free<<" "<<waiting<<"\n";
+               // cout<<start<<" "<<free<<" "<<waiting<<"\n";
             }
             
         }
