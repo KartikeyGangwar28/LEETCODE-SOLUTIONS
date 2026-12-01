@@ -1,0 +1,39 @@
+class Solution {
+public:
+    string reverseWords(string s) {
+     string vow="aeiou";
+     int n=s.size();
+     string ans="";
+     int i=0;
+     int count=0;
+     while(i<n&&!isspace(s[i])){
+        if(vow.find(s[i])!=string::npos)count++;
+        ans+=s[i];
+        i++;
+     }
+     //ans+=" ";
+     //i++;
+     while(i<n){
+        if(isspace(s[i])){
+            ans+=s[i];
+            i++;
+        }
+        else{
+            string temp="";
+            int c=0;
+            while(i<n&&!isspace(s[i])){
+                if(vow.find(s[i])!=string::npos)c++;
+                temp+=s[i];
+                i++;
+            }
+            if(c==count){
+                reverse(temp.begin(),temp.end());
+                ans+=temp;
+            }
+            else ans+=temp;
+
+        }
+     }
+     return ans;
+    }
+};
