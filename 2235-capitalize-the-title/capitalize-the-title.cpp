@@ -2,7 +2,6 @@ class Solution {
 public:
     string capitalizeTitle(string s) {
         int n=s.size();
-         //t[0]=toupper(s[0]);
          string ans="";
          int i=0;
         while(i<n){
@@ -12,20 +11,22 @@ public:
              }
              else{
                 string wd="";
+                int start=i;
                 while(i<n&&!isspace(s[i])){
                     s[i]=tolower(s[i]);
                     wd+=s[i];
                     i++;
                 }
-                if(wd.size()<=2){
-                    ans+=wd;
+                int end=i-1;
+                if(end-start<=1){
+                    // ans+=wd;
+                    continue;
                 }
                 else{
-                    wd[0]=toupper(wd[0]);
-                    ans+=wd; 
+                    s[start]=toupper(s[start]);
                 }
              }
         }
-        return ans;
+        return s;
     }
 };
