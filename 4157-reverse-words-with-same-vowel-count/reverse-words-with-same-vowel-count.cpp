@@ -1,18 +1,17 @@
 class Solution {
 public:
     string reverseWords(string s) {
-     string vow="aeiou";
+     vector<int>vow(127);
+      vow['a']++;vow['e']++;vow['i']++;vow['o']++;vow['u']++;
      int n=s.size();
      string ans="";
      int i=0;
      int count=0;
      while(i<n&&!isspace(s[i])){
-        if(vow.find(s[i])!=string::npos)count++;
+        if(vow[s[i]]!=0)count++;
         ans+=s[i];
         i++;
      }
-     //ans+=" ";
-     //i++;
      while(i<n){
         if(isspace(s[i])){
             ans+=s[i];
@@ -22,7 +21,7 @@ public:
             string temp="";
             int c=0;
             while(i<n&&!isspace(s[i])){
-                if(vow.find(s[i])!=string::npos)c++;
+                if(vow[s[i]]!=0)c++;
                 temp+=s[i];
                 i++;
             }
