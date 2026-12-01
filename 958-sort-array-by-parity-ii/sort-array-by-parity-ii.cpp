@@ -1,23 +1,38 @@
 class Solution {
 public:
     vector<int> sortArrayByParityII(vector<int>& nums) {
-        priority_queue<int>odd,even;
-        for(int x:nums){
-            if(x%2==0)even.push(x);
-            else odd.push(x);
-        }
+        sort(nums.begin(),nums.end());
+        int o=1,ev=0;
         int n=nums.size();
         vector<int>ans(n);
         for(int i=0;i<n;i++){
-           if(i%2==0){
-            ans[i]=even.top();
-            even.pop();
-           }
-           else {
-            ans[i]=odd.top();
-            odd.pop();
-           }
+            if(nums[i]%2==0){
+                ans[ev]=nums[i];
+                ev+=2;
+            }
+            else{
+                ans[o]=nums[i];
+                o+=2;
+            }
         }
         return ans;
+        // priority_queue<int>odd,even;
+        // for(int x:nums){
+        //     if(x%2==0)even.push(x);
+        //     else odd.push(x);
+        // }
+        // int n=nums.size();
+        // vector<int>ans(n);
+        // for(int i=0;i<n;i++){
+        //    if(i%2==0){
+        //     ans[i]=even.top();
+        //     even.pop();
+        //    }
+        //    else {
+        //     ans[i]=odd.top();
+        //     odd.pop();
+        //    }
+        // }
+        // return ans;
     }
 };
