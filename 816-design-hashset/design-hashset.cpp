@@ -1,21 +1,20 @@
 class MyHashSet {
 public:
-vector<int>hash;
+vector<bool>hash;
     MyHashSet() {
-        hash.resize(1000001,0);
+        hash.resize(1000001,false);
     }
     
     void add(int key) {
-        hash[key]=1;
+        hash[key]=true;
     }
     
     void remove(int key) {
-       if(hash[key]>0)hash[key]=0;
+       if(hash[key]>0)hash[key]=false;
     }
     
     bool contains(int key) {
-        if(hash[key]==0)return false;
-        return true;
+       return hash[key];
     }
 };
 
