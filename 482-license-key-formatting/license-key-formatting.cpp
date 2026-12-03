@@ -15,19 +15,22 @@ public:
                }
                 i--;
             }
-            reverse(wd.begin(),wd.end());
+           int x=wd.size();
+           for(int j=0,k=x-1;j<k;j++,k--){
+            swap(wd[j],wd[k]);
+           }
              if(wd!="") groups.push_back(wd);
 
           }
         //   for(string s:groups)cout<<s;
         //   cout<<"\n";
-          reverse(groups.begin(),groups.end());
+          n=groups.size();
         //   for(string s:groups)cout<<s;
         //   cout<<"\n";
-          n=groups.size();
-          for(int i=0;i<n;i++){
+        //  n=groups.size();
+          for(int i=n-1;i>=0;i--){
              ans+=groups[i];
-             if(i!=n-1)ans+='-';
+             if(i!=0)ans+='-';
           }
           return ans;
     }
