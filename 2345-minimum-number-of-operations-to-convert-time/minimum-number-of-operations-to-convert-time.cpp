@@ -13,7 +13,7 @@ public:
             hours-=1;
             min=min+60;
         }
-        cout<<hours<<" "<<min;
+        //cout<<hours<<" "<<min;
         int total=hours*60+min,count=0;
         while(total!=0){
             if(total>=60){
