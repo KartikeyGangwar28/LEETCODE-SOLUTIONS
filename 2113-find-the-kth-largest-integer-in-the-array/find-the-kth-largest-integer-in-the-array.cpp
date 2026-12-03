@@ -6,7 +6,7 @@ bool operator()(const string&a,const string&b){
                     return a.size()<b.size();
                 }
                 int x=a.size(),i=0;
-                for(int i=0;i<x;i++){
+                for(i=0;i<x;i++){
                     if(a[i]!=b[i]){
                         return a[i]<b[i];
                     }
