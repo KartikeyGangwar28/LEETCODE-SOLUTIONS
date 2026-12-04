@@ -12,14 +12,17 @@ string convert(int x){
     int minimumFlips(int n) {
         string bin=convert(n);
         int x=bin.size();
-        string rev="";
-        for(int i=x-1;i>=0;i--){
-            rev+=bin[i];
-        }
-              int ans=0;
-        for(int i=0;i<x;i++){
-            if(rev[i]!=bin[i])ans++;
-        }
+        //string rev="";
+        // for(int i=x-1;i>=0;i--){
+        //     rev+=bin[i];
+        // }
+       int ans=0;
+       for(int i=0,j=x-1;i<j;i++,j--){
+        if(bin[i]!=bin[j])ans+=2;
+       }
+        // for(int i=0;i<x;i++){
+        //     if(rev[i]!=bin[i])ans++;
+        // }
   
        
         return ans;
