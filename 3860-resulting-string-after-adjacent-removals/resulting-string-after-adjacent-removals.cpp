@@ -3,10 +3,10 @@ public:
     string resultingString(string s) {
         deque<char>st;
         int n=s.size();
-        bool flag=false;
-        while(!flag){
+        // bool flag=false;no need as we are only processing adjacent ones lmao;
+        // while(!flag){
             string curr="";
-            n=s.size();
+          //  n=s.size();
             bool temp=false;
         for(int i=0;i<n;i++){
                 char curr=s[i];
@@ -22,10 +22,10 @@ public:
         while(!st.empty()){
             curr+=st.front();st.pop_front();
         }
-        if(!temp)return curr;
-        s=curr;
-        }
-        return "";
+        //if(!temp)return curr;
+        //s=curr;
+       // }
+        return curr;
 
         /////////correct approach but time limit sucks;
         // int n=s.size();
