@@ -19,7 +19,7 @@ public:
                     i++;
                 }
                 k=0;
-                cout<<"store: "<<store<<" ";
+                //cout<<"store: "<<store<<" ";
                 if(store!=p){temp+=s[start];i=start;i++;}
                 else{
                     while(i<n){
@@ -32,7 +32,7 @@ public:
             }
             if(check)return s;
             s=temp;
-           cout<<"s: "<<s<<" ";
+         //  cout<<"s: "<<s<<" ";
         }
         return "";
     }
