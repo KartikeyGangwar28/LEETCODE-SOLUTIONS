@@ -9,18 +9,18 @@ struct comp{
 };
 
     string sortVowels(string s) {
-        map<char,int>mp;
-        string vow="aeiou";
+        unordered_map<char,int>mp;
+       // string vow="aeiou";
         for(char c:s){
-            if(vow.find(c)!=string::npos)mp[c]++;
+            if(c=='a'||c=='e'||c=='i'||c=='o'||c=='u')mp[c]++;
         }
         priority_queue<tuple<int,char,int>,vector<tuple<int,char,int>>,comp>pq;
-        vector<char>black(256);
+        vector<bool>black(256);
         vector<int>index;
         int i=0;
         for(char c:s){
            if(mp.count(c)!=0){
-            if(black[c]==0){pq.push({mp[c],c,i});black[c]++;}
+            if(!black[c]){pq.push({mp[c],c,i});black[c]=true;}
             index.push_back(i); 
             }
            i++;
