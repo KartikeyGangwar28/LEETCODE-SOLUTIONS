@@ -6,7 +6,7 @@ public:
         while(a[2]!=0){
             if(a[1]==0){count+=a[2];break;}
            else {a[1]--;a[2]--;  count++;}
-           cout<<a[0]<<" "<<a[1]<<" "<<a[2]<<" "<<count<<"\n";
+          // cout<<a[0]<<" "<<a[1]<<" "<<a[2]<<" "<<count<<"\n";
             sort(a.begin(),a.end());
         }
         return count;
