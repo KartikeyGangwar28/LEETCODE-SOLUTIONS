@@ -1,7 +1,7 @@
 class Solution {
 public:
     int minPairSum(vector<int>& nums) {
-       sort(nums.begin(),nums.end());// both numbers have to be distinct in this;
+       sort(nums.begin(),nums.end());//the mistake i did was earlier i asusmed maximum sum greatest aur least element ka hi hoga however it is not valid for each possible pair;
        int n=nums.size();
        int ans=INT_MIN;
        for(int i=0,j=n-1;i<j;i++,j--){
