@@ -7,17 +7,19 @@ public:
         string x=to_string(n%1000);
        n=n/1000;
        if(n!=0){
-        if(x.size()<3){
-            int z=3-x.size();
-        string temp="0";
-            while(z>1){
-              temp+='0';
-              z--;
-            }
-            temp+=x;
-            num.push_back(temp);
-        }
-        else num.push_back(x);
+        // if(x.size()<3){
+        //     int z=3-x.size();
+        // string temp="0";
+        //     while(z>1){
+        //       temp+='0';
+        //       z--;
+        //     }
+        //     temp+=x;
+        //     num.push_back(temp);
+        // }
+        // else num.push_back(x);
+        x=string(3-x.size(),'0')+x;
+        num.push_back(x);
        }
        else{
         num.push_back(x);
