@@ -14,7 +14,7 @@ public:
             l++;
             if(s[r]=='W')count++;
             r++;
-            cout<<count<<" ";
+            //cout<<count<<" ";
             ans=min(ans,count);
         }
         return ans;
