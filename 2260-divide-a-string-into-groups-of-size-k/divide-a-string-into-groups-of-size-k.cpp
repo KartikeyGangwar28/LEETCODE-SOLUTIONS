@@ -11,17 +11,22 @@ public:
                 temp+=s[i];
                 i++;
             }
+            int z=temp.size();
+            while(z<k){
+                 temp+=fill;
+                 z++;
+            }
             ans.push_back(temp);
             x=k;
         }
-        n=ans.size();
-        int z=ans[n-1].size();
-        string temp="";
-        while(z<k){
-           temp+=fill;
-           z++;
-        }
-        if(temp!="")ans[n-1]+=temp;
+        // n=ans.size();
+        // int z=ans[n-1].size();
+        // string temp="";
+        // while(z<k){
+        //    temp+=fill;
+        //    z++;
+        // }
+        // if(temp!="")ans[n-1]+=temp;
         return ans;
     }
 };
