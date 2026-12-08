@@ -2,18 +2,18 @@ class NumArray {
 public:
  vector<int>v;
     NumArray(vector<int>& nums) {
-       v=nums;
-        // int sum=0;
-        // for(int x:nums){
-        //     sum+=x;
-        //     v.push_back(x);
-        // }
+       //v=nums;
+        int sum=0;
+        for(int x:nums){
+            sum+=x;
+           // cout<<x<<" ";
+            v.push_back(sum);
+        }
     }
     
     int sumRange(int left, int right) {
-        int sum=0;
-        for(int i=left;i<=right;i++)sum+=v[i];
-        return sum;
+        if(left==0)return v[right];
+        return v[right]-v[left-1];
     }
 };
 
