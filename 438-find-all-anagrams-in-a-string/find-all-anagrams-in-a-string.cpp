@@ -1,6 +1,7 @@
 class Solution {
 public:
     vector<int> findAnagrams(string s, string p) {
+        //can be optimised so try again <3muheheh
         int k=p.size(),n=s.size();
        unordered_map<char,int>mp;
         for(char c:p)mp[c]++;
