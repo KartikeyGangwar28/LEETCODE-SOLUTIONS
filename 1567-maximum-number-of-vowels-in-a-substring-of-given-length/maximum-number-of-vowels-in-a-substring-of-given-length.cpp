@@ -1,18 +1,21 @@
 class Solution {
 public:
+bool check(char c){
+    return c=='a'||c=='e'||c=='i'||c=='o'||c=='u';
+}
     int maxVowels(string s, int k) {
         int count=0,n=s.size();
         //unordered_set<char>st={'a','e','i','o','u'};
-        string st="aeiou";
+       // string st="aeiou";
         for(int i=0;i<k;i++){
-            if(st.find(s[i])!=string::npos)count++;
+            if(check(s[i]))count++;
         }
         int ans=count;
         int l=0,r=k;
         while(r<n){
-            if(st.find(s[l])!=string::npos)count--;
+            if(check(s[l]))count--;
             l++;
-            if(st.find(s[r])!=string::npos)count++;
+            if(check(s[r]))count++;
             r++;
             ans=max(ans,count);
         }
