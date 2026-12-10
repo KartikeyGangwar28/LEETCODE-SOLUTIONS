@@ -15,7 +15,7 @@ public:
        for(auto&row:operations){
            nums[mp[row[0]]]=row[1];
            mp[row[1]]=mp[row[0]];
-           //mp.erase()
+           mp.erase(row[0]);
        }
        return nums;
     //    for(auto&row:operations)mp[row[0]]=row[1];
