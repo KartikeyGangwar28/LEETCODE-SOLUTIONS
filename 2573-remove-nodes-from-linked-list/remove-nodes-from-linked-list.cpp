@@ -64,6 +64,7 @@ Node reversed(Node head){
             }
             head=head->next;
         }
+        newtail->next=nullptr;
         return newhead;
 
         // ListNode*temp=head;
