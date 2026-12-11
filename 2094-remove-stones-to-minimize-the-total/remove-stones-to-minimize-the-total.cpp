@@ -7,7 +7,7 @@ public:
         while(k>0){
             int x=pq.top();
             pq.pop();
-            int n=(x+1)/2;
+            int n=(x+1)/2;//we are doing ceil over here but problem states to do floor,even thourgh it is solved but read the description with more attnetion next time
             // if(n!=0){
             //     pq.push(n);
             // }
