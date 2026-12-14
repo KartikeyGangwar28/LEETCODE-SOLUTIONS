@@ -15,7 +15,7 @@ typedef TreeNode* node;
     long long kthLargestLevelSum(TreeNode* root, int k) {
                    queue<node>q;
                    q.push(root);
-                   int sum=0;
+                  // int sum=0;
                 //    priority_queue<long long int>pq;
                 vector<long long int>pq;
                    while(!q.empty()){
