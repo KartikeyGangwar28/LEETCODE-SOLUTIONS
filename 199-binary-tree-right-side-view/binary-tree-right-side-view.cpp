@@ -24,7 +24,7 @@ vector<int>ans;
             for(int i=0;i<x;i++){
                 TreeNode* curr=q.front();
                 q.pop();
-               if(curr)z=curr->val;
+                z=curr->val;
                 if(curr->left)q.push(curr->left);
                 if(curr->right)q.push(curr->right);
             }
