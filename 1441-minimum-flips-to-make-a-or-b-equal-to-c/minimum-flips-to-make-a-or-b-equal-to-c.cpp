@@ -28,7 +28,7 @@ return ans;
       while(z.size()!=mx){
         z+='0';
       }
-       cout<<x<<" "<<y<<" "<<z; 
+      // cout<<x<<" "<<y<<" "<<z; 
       int count=0;
       for(int i=0;i<mx;i++){
         if(z[i]=='1'){
