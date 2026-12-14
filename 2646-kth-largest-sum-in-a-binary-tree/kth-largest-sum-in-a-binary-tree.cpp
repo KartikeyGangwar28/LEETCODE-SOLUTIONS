@@ -16,7 +16,8 @@ typedef TreeNode* node;
                    queue<node>q;
                    q.push(root);
                    int sum=0;
-                   priority_queue<long long int>pq;
+                //    priority_queue<long long int>pq;
+                vector<long long int>pq;
                    while(!q.empty()){
                     int x=q.size();
                     long long int sum=0;
@@ -26,13 +27,17 @@ typedef TreeNode* node;
                         if(curr->left)q.push(curr->left);
                         if(curr->right)q.push(curr->right);
                     }
-                    pq.push(sum);
+                    pq.push_back(sum);
                    }
                    if(pq.size()<k)return -1;
-                   while(k>1){//empty check is not needed as i already checked size above
-                    k--;
-                    pq.pop();
-                   }
-                   return pq.top();
+                //    while(k>1){//empty check is not needed as i already checked size above
+                //     k--;
+                //     pq.pop();
+                //    }
+                sort(pq.begin(),pq.end(),[](const long long int a,const long long int b){
+                       return a>b;
+                });
+                return pq[k-1];
+                  // return pq.top();
     }
 };
