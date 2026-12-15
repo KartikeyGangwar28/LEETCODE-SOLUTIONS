@@ -12,7 +12,6 @@ int z=1000000007;
     return ans;
 }
     int sumDecoded(vector<long long>& nums) {
-        //x=nums[i],get x%10=width,depth=x/10;take first width digits of depth a,remanining as b,calulate x^y;
        long long int sum=0;
         for(long long int x:nums){
            long long int width=x%10;
