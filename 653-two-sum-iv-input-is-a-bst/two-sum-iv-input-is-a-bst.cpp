@@ -12,12 +12,12 @@
 class Solution {
 public:
 bool flag=false;
-unordered_map<int,int>mp;
+unordered_set<int>mp;
 void traverse(TreeNode*root,int k){
     if(root==nullptr)return;
     int more=k-root->val;
-    if(mp[more]!=0){flag=true;}
-    mp[root->val]++;
+    if(mp.find(more)!=mp.end()){flag=true;}
+    mp.insert(root->val);//++;
     traverse(root->left,k);
     traverse(root->right,k);
 }
