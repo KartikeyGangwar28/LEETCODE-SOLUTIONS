@@ -14,9 +14,10 @@ public:
         while(!q.empty()){
             int curr=q.front();
             q.pop();
-            if(curr==destination)return true;
+           // if(curr==destination)return true;
             for(int x:adj[curr]){
                 if(!visited[x]){
+                    if(x==destination)return true;
                     visited[x]=true;
                     q.push(x);
                 }
