@@ -3,6 +3,7 @@ public:
     bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
         queue<int>q;
         q.push(source);
+        //the edges vectore can't be used as an adjacencny matrix because it won't help us in maintaining a relation bw all the conncected links;
         vector<bool>visited(n,false);
         vector<vector<int>>adj(n);
         for(auto&row:edges){
@@ -13,6 +14,7 @@ public:
         while(!q.empty()){
             int curr=q.front();
             q.pop();
+            if(curr==destination)return true;
             for(int x:adj[curr]){
                 if(!visited[x]){
                     visited[x]=true;
