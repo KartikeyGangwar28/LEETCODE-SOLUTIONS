@@ -10,7 +10,7 @@ public:
                  low++;
                 count--;
             }
-         if(mp[s[high]]==0){
+         while(high<n&&mp[s[high]]==0){
                 mp[s[high]]++;
                 high++;
                 count++;
