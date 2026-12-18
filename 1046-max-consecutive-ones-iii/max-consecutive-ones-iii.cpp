@@ -10,12 +10,12 @@ public:
             if(nums[r]==0)count++;
             r++;
         }
-        while(l<=r&&count>k){
+        while(l<r&&count>k){
             if(nums[l]==0)count--;
             l++;
         }
         ans=max(ans,r-l);
-      // cout<<l<<" "<<r<<"\n";
+   
       }
       return ans;
     }
