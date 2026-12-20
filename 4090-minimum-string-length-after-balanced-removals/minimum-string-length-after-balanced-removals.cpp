@@ -1,11 +1,18 @@
 class Solution {
 public:
     int minLengthAfterRemovals(string s) {
-        int a=0,b=0;
+        stack<char>st;
         for(char c:s){
-            if(c=='a')a++;
-            else b++;
+            if(st.empty()||st.top()==c)st.push(c);
+            else st.pop();
         }
-        return abs(a-b);
+        return st.size();
+        // int a=0,b=0;
+        // for(char c:s){
+        //     if(c=='a')a++;
+        //     else b++;
+        // }
+        // return abs(a-b);
+
     }
 };
