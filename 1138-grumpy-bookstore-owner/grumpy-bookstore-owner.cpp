@@ -7,22 +7,22 @@ public:
         for(int i=0;i<n;i++){
             if(grumpy[i]==0){
                 ans+=cust[i];
-                cust[i]=0;
+               // cust[i]=0;
             }
         }
         //cout<<ans<<"\n";
         int l=0,r=0;
         int curr=0;
         for(r=0;r<mins;r++){
-            curr+=cust[r];
+           if(grumpy[r]==1)curr+=cust[r];
         }
        // cout<<curr<<"\n";
         int mx=curr;
         while(r<n){
            // cout<<curr<<"\n";
-            curr-=cust[l];
+           if(grumpy[l]==1)curr-=cust[l];
             l++;
-            curr+=cust[r];
+           if(grumpy[r]==1) curr+=cust[r];
             r++;
             mx=max(mx,curr);
         }
