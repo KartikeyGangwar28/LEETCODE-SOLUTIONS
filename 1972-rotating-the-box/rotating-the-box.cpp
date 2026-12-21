@@ -2,7 +2,7 @@ class Solution {
 public:
     vector<vector<char>> rotateTheBox(vector<vector<char>>& b) {
         int n=b.size(),m=b[0].size();
-        vector<vector<char>>ans;
+        vector<vector<char>>ans(m,vector<char>(n));
         for(int i=0;i<n;i++){
             deque<int>stone;
             for(int j=0;j<m;j++){
@@ -22,11 +22,14 @@ public:
         int x=0,y=0;
         for(int j=0;j<m;j++){
             y=0;
-            vector<char>temp;
+            //vector<char>temp;
             for(int i=n-1;i>=0;i--){
-               temp.push_back(b[i][j]);
+                ans[x][y]=b[i][j];
+                y++;
+              // temp.push_back(b[i][j]);
             }
-            ans.push_back(temp);
+            x++;
+           // ans.push_back(temp);
         }
         // for(int i=0;i<m;i++){
         //      for(int j=0;j<n-1;j++){
