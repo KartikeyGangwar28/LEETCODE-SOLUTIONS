@@ -3,11 +3,11 @@ public:
     int kthSmallest(vector<vector<int>>& matrix, int k) {
        priority_queue<int,vector<int>,greater<int>>pq;
      // unordered_map<int,int>black;
-       int n=matrix.size(),m=matrix[0].size();
-       for(int i=0;i<n;i++){
-        for(int j=0;j<m;j++){
+       //int n=matrix.size(),m=matrix[0].size();
+       for(auto&row:matrix){
+        for(int x:row){
             //if(black[matrix[i][j]]==0){
-                pq.push(matrix[i][j]);
+                pq.push(x);
                 // black[matrix[i][j]]=1;}
         }
        }
