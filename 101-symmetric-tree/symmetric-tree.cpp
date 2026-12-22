@@ -13,7 +13,7 @@ class Solution {
 public:
     bool isSymmetric(TreeNode* root) {
         if(!root)return true;
-          vector<vector<int>>store;
+        //  vector<vector<int>>store;
           queue<TreeNode*>q;
           q.push(root);
           while(!q.empty()){
@@ -32,15 +32,19 @@ public:
             else q.push(nullptr);
             temp.push_back(curr->val);
             }
-            store.push_back(temp);
-          }
-          int n=store.size();
-          for(int i=1;i<n;i++){
-            int x=store[i].size();
-            for(int j=0,k=x-1;j<k;j++,k--){
-                if(store[i][j]!=store[i][k])return false;
+            int n=temp.size();
+            for(int i=0,j=n-1;i<j;i++,j--){
+                if(temp[i]!=temp[j])return false;
             }
+           // store.push_back(temp);
           }
+        //   int n=store.size();
+        //   for(int i=1;i<n;i++){
+        //     int x=store[i].size();
+        //     for(int j=0,k=x-1;j<k;j++,k--){
+        //         if(store[i][j]!=store[i][k])return false;
+        //     }
+        //   }
           return true;
           
     }
