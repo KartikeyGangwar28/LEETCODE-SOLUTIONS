@@ -11,6 +11,7 @@ public:
                       queue<pair<int,int>>q;
                       count++;
                       q.push({i,j});
+                      grid[i][j]='0';
                       while(!q.empty()){
                         int x=q.front().first,y=q.front().second;q.pop();
                         visited[x][y]=true;
