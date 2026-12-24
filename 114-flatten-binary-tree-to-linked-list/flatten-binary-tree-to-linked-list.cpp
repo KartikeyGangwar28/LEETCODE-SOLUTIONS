@@ -14,7 +14,7 @@ public:
 typedef TreeNode* node;
 node head=nullptr;
 node tail=nullptr;
-vector<int>ans;
+// vector<int>ans;
 node insert(int x){
     node nn=new TreeNode(x);
     nn->right=nullptr;
@@ -29,17 +29,17 @@ node insert(int x){
 }
 void create(node root){
     if(root==nullptr)return;
-    ans.push_back(root->val);
+   head=insert(root->val);
     create(root->left);
     create(root->right);
 }
     void flatten(TreeNode* root) {
         if(root==nullptr)return;
         create(root);
-      for(int x:ans){
-        //cout<<x<<" ";
-        head=insert(x);
-      }
+    //   for(int x:ans){
+    //     //cout<<x<<" ";
+    //     head=insert(x);
+    //   }
     //   while(head){
     //     // cout<<head->val<<"\n";
     //     head=head->right;
