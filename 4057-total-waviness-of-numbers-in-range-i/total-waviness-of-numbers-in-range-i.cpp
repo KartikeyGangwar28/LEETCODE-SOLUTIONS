@@ -15,7 +15,7 @@ int iswavy(int x){
     int totalWaviness(int num1, int num2) {
         int count=0;
         for(int start=num1;start<=num2;start++){
-                count+=iswavy(start);
+               if(start>=100)count+=iswavy(start);
         }
         return count;
     }
