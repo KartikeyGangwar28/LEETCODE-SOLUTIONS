@@ -15,7 +15,8 @@ typedef TreeNode* node;
     int findBottomLeftValue(TreeNode* root) {
      //basically first element of last level
      queue<node>q;
-     vector<vector<int>>store; 
+     int latest=-1;
+     //vector<vector<int>>store; 
      q.push(root);  
      while(!q.empty()){
         int x=q.size();
@@ -26,9 +27,11 @@ typedef TreeNode* node;
             if(curr->right)q.push(curr->right);
              temp.push_back(curr->val);
         }
-        store.push_back(temp);
+        //store.push_back(temp);
+        latest=temp[0];
      }
-     int n=store.size();
-     return store[n-1][0];
+    //  int n=store.size();
+    //  return store[n-1][0];
+    return latest;
     }
 };
