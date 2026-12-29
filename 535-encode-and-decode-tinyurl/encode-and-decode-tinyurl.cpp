@@ -1,16 +1,17 @@
 class Solution {
 public:
-  unordered_map<char,string>mp;
+  unordered_map<string,string>mp;
+  //with key as type char we can only generate 10uid so no optimal in real world application;
   int i=0;string coded="https://tinyurl.com/";
     string encode(string l) {
-     char key=(i-'0');
-     i++;
+     string key=to_string(i++);
+     //i++;
      mp[key]=l;
      return coded+key;
     }
     string decode(string s) {
-        int n=s.size();
-    return mp[s[n-1]];
+    string uid=s.substr(s.find_last_of('/')+1);
+    return mp[uid];
 
     }
 };
