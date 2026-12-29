@@ -1,15 +1,17 @@
 class Solution {
 public:
-bool check(vector<int>v,int i,int j){
-   vector<int>temp(v.begin()+i,v.begin()+j+1);
-   sort(temp.begin(),temp.end());
+bool check(vector<int>&v,int i,int j){
+  vector<int>temp(v.begin()+i,v.begin()+j+1);
+  sort(temp.begin(),temp.end());
+   //sort(v.begin()+i,v.begin()+j+1);--problem wiht modifying the array the is that it modifies the actual array and changes the required subarray for further problems so creating a copy is the actual brute force as of now;
    int diff=temp[1]-temp[0];
    int n=temp.size();
-   for(int start=1;start<n-1;start++){
+//    for(int start=0;start<n-1;start++)cout<<v[start]<<" ";
+ //  cout<<"\n";
+   for(int start=0;start<n-1;start++){
     if(temp[start+1]-temp[start]!=diff)return false;
    }
-// for(int x:temp)cout<<x<<" ";
-// cout<<"\n";
+ 
    return true;
 }
     vector<bool> checkArithmeticSubarrays(vector<int>& nums, vector<int>& l, vector<int>& r) {
