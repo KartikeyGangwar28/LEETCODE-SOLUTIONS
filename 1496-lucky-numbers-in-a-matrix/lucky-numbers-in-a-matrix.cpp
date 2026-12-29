@@ -2,7 +2,7 @@ class Solution {
 public:
     vector<int> luckyNumbers(vector<vector<int>>& matrix) {
         int n=matrix.size(),m=matrix[0].size();
-        vector<bool>rowmin(100001);
+        unordered_map<int,bool>rowmin;
         for(int i=0;i<n;i++){
             int mn=INT_MAX;
             for(int j=0;j<m;j++){
@@ -16,7 +16,7 @@ public:
             for(int j=0;j<n;j++){
                     mx=max(mx,matrix[j][i]);
             }
-          if(rowmin[mx])ans.push_back(mx);
+          if(rowmin.count(mx)!=0)ans.push_back(mx);
         }
         // n=colmax.size(),m=rowmin.size();
         // for(int i=0;i<n;i++){
