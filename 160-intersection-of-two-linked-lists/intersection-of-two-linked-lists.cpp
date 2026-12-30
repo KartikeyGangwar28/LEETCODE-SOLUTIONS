@@ -14,13 +14,20 @@ typedef ListNode* node;
     //    stack<node>first,second;
     //    unordered_map<int,node>mp;
       node a=headA,b=headB;
+      unordered_map<node,bool>mp;
       while(a){
-           b=headB;
-           while(b){
-            if(b==a)return a;
-            b=b->next;
-           }
-           a=a->next;
+        mp[a]=true;
+        a=a->next;
+        //    b=headB;
+        //    while(b){
+        //     if(b==a)return a;
+        //     b=b->next;
+        //    }
+        //    a=a->next;
+      }
+      while(b){
+        if(mp[b])return b;
+        b=b->next;
       }
       return nullptr;
     //    node intersect=nullptr;
