@@ -37,20 +37,25 @@ typedef Node* node;
                 if(curr->right)q.push(curr->right);
                 temp.push_back(curr);
             }
-            store.push_back(temp);
-        }
-      int n=store.size();
-      for(int i=0;i<n;i++){
-        int x=store[i].size();
-        for(int j=0;j<x;j++){
-            if(j==x-1){
-                store[i][j]->next=nullptr;
-            }
-            else {
-                store[i][j]->next=store[i][j+1];
+            //store.push_back(temp);
+            int n=temp.size();
+            for(int i=0;i<n;i++){
+                if(i==n-1)temp[i]->next=nullptr;
+                else temp[i]->next=temp[i+1];
             }
         }
-      }
+    //   int n=store.size();
+    //   for(int i=0;i<n;i++){
+    //     int x=store[i].size();
+    //     for(int j=0;j<x;j++){
+    //         if(j==x-1){
+    //             store[i][j]->next=nullptr;
+    //         }
+    //         else {
+    //             store[i][j]->next=store[i][j+1];
+    //         }
+    //     }
+    //   }
       return root;
     }
 };
