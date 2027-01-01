@@ -5,7 +5,7 @@ class Solution {
 public:
     int firstBadVersion(int n) {
         while(isBadVersion(n)){
-           n-=1;
+           n--;
          
         }
         return n+1;
