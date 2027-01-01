@@ -20,7 +20,6 @@ public:
                 else return false;
                 j++;
                 k++;
-                flag=true;
             }
             if(!flag&&j!=x)return false;
            // cout<<i<<" ";
@@ -28,3 +27,5 @@ public:
         return true;
     }
 };
+//to basically isme aisa tha if suppose x=words[i] and y=words[i+1] as long as dono ke charactre equal continue
+// --the momeny character differ-if x[i]>y[i]return false else if(x[i]<y[i])then means x is smaller than y and we break;
