@@ -4,10 +4,14 @@
 class Solution {
 public:
     int firstBadVersion(int n) {
-        while(isBadVersion(n)){
-           n--;
-         
+        int start=1;
+        while(!isBadVersion(start)){
+            start++;
         }
-        return n+1;
+        // while(isBadVersion(n)){
+        //    n--;
+         
+        // }
+        return start;
     }
 };
