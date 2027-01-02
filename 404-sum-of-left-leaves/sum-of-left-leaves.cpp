@@ -19,8 +19,8 @@ typedef TreeNode* node;
         q.push(root);
         while(!q.empty()){
           //  vector<node>temp;
-            int x=q.size();
-            for(int i=0;i<x;i++){
+            //int x=q.size();
+            //for(int i=0;i<x;i++){
                 TreeNode*curr=q.front();q.pop();
                 if(curr->left){
                     if(curr->left->left==curr->left->right&&curr->left->left==nullptr)sum+=curr->left->val;
@@ -28,7 +28,7 @@ typedef TreeNode* node;
                     }
                 if(curr->right)q.push(curr->right);
                // temp.push_back(curr);
-            }
+           // }
            // if(!temp[0]->left&&!temp[0]->right)sum+=temp[0]->val;
         }
         return sum;
